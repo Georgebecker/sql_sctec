@@ -45,11 +45,21 @@ adicionando à pasta `conexao_postgresql/`:
 
 A pasta `SQL/` **não mudou** — os cinco arquivos continuam idênticos aos copiados.
 
-Também existem no repositório do professor, mas **não foram trazidos** para cá porque
-são de outros módulos do curso: `api_TSE/`, `exercicio_01/`, `exercicio_02/`,
+Também existem no repositório do professor, e foram **copiados em 25/11/2026** para
+[`material_professor/`](../material_professor) na versão do commit `d4d60e1`:
+`api_TSE/`, `conexao_postgresql/`, `exercicio_01/`, `exercicio_02/`,
 `funcoes_e_modularizacao/`, `introcucao_classes/`,
 `logica_programacao_modulos_iniciais_python/`, `modulo_numpy/`, `modulo_pandas/`,
 `pipeline_de_dados_simples/` e `web_scraping/`.
+
+São 51 arquivos (~16,5 MB). Cinquenta são cópias exatas, conferidas por hash SHA-256;
+`conexao_postgresql/config.py` é a única exceção: a senha literal que vinha no arquivo
+foi trocada pela leitura de `DB_SENHA`, porque este projeto não versiona valor de
+segredo. A divergência está anotada em
+[`material_professor/LEIA-ME.md`](../material_professor/LEIA-ME.md).
+
+O guia de cada pasta está em
+[`material_professor/LEIA-ME.md`](../material_professor/LEIA-ME.md).
 
 ## Licença e uso
 

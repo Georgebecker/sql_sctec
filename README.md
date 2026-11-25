@@ -32,6 +32,7 @@ banco. O contrato (`program.md`) e a configuração de máquina (`config_loop.js
 sql/                    aulas, exercício e respostas (exercicio_sql_respostas.sql)
 meu-loop-agente/        contrato e verificador do Loop Engineering
 docs/                   TELAS.md, ACHADOS.md e FONTE_DO_MATERIAL.md
+material_professor/     módulos do curso copiados do repositório do professor
 img/                    capturas reais do terminal
 config.py               conexão com o PostgreSQL, valores lidos do .env
 teste_conexao.py        o Python fala com o banco?
@@ -152,6 +153,10 @@ do curso **Análise de Dados com Python — Turma 7**.
   (hashes conferidos contra a origem em [docs/FONTE_DO_MATERIAL.md](docs/FONTE_DO_MATERIAL.md)).
 - **Escritos por mim, a partir dessa base:** os scripts Python, as respostas do
   exercício, o volume gerado, as capturas e a documentação.
+- **Outros módulos do curso:** as 11 pastas (`conexao_postgresql`, `modulo_pandas`,
+  `web_scraping` e companhia) estão em
+  [`material_professor/`](material_professor), copiadas sem alteração — 51 arquivos,
+  ~16,5 MB. O guia está em [`material_professor/LEIA-ME.md`](material_professor/LEIA-ME.md).
 
 O repositório do professor não declara licença; por isso o material dele aparece aqui
 com crédito e link para a origem, sem alteração de conteúdo.
