@@ -31,7 +31,7 @@ banco. O contrato (`program.md`) e a configuração de máquina (`config_loop.js
 ```text
 sql/                    aulas, exercício e respostas (exercicio_sql_respostas.sql)
 meu-loop-agente/        contrato e verificador do Loop Engineering
-docs/                   TELAS.md (capturas) e ACHADOS.md (problemas encontrados)
+docs/                   TELAS.md, ACHADOS.md e FONTE_DO_MATERIAL.md
 img/                    capturas reais do terminal
 config.py               conexão com o PostgreSQL, valores lidos do .env
 teste_conexao.py        o Python fala com o banco?
@@ -139,6 +139,22 @@ capturas de terminal e registro honesto de limitações — não um tutorial cop
 - A senha do banco fica só no `.env` (fora do git); não há autenticação de aplicação.
 - Não existe suíte automatizada: a verificação é feita pelos scripts e comparada com a
   saída documentada em [`docs/TELAS.md`](docs/TELAS.md).
+
+## Créditos e fonte do material
+
+O material de aula vem do professor **Clebson Souza**, no repositório
+[`clebsonsouza-ctrl/analise_dados_python_t7`](https://github.com/clebsonsouza-ctrl/analise_dados_python_t7),
+pasta [`SQL/`](https://github.com/clebsonsouza-ctrl/analise_dados_python_t7/tree/main/SQL),
+do curso **Análise de Dados com Python — Turma 7**.
+
+- **Copiados sem alteração:** `comandos_essenciais.sql`, `comandos_avançados.sql`,
+  `criar_atualizar_alterar_deletar.sql`, `exercicio_sql.sql` e `relacao_tabelas.png`
+  (hashes conferidos contra a origem em [docs/FONTE_DO_MATERIAL.md](docs/FONTE_DO_MATERIAL.md)).
+- **Escritos por mim, a partir dessa base:** os scripts Python, as respostas do
+  exercício, o volume gerado, as capturas e a documentação.
+
+O repositório do professor não declara licença; por isso o material dele aparece aqui
+com crédito e link para a origem, sem alteração de conteúdo.
 
 ## Origem
 

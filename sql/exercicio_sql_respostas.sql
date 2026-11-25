@@ -2,6 +2,11 @@
 -- RESPOSTAS DO EXERCÍCIO (sql/exercicio_sql.sql)
 -- ============================================================
 --
+-- Exercício original do professor Clebson Souza
+-- (github.com/clebsonsouza-ctrl/analise_dados_python_t7, pasta SQL/).
+-- As consultas abaixo são minhas; o enunciado é dele.
+--
+--
 -- Cada bloco começa com um marcador "-- @questao N | título".
 -- O script resolver_exercicios.py lê este arquivo, encontra os
 -- marcadores e executa o bloco correspondente. Assim a resposta

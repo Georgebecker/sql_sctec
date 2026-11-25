@@ -3,7 +3,8 @@
 Duas camadas, nesta ordem:
 
 1. **Aula (literal)** — 20 clientes, 12 produtos, 30 vendas e 35 status copiados de
-   ``sql/criar_atualizar_alterar_deletar.sql``, com os "defeitos" de propósito:
+   ``sql/criar_atualizar_alterar_deletar.sql`` (material do professor Clebson Souza),
+   com os "defeitos" de propósito:
    espaços sobrando nos nomes, e-mail vazio (``''``), cidade e idade nulas, status em
    minúsculas, status com espaço no fim, uma venda sem nenhum registro de status e
    outra com status nulo.

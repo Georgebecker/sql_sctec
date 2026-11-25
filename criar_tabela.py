@@ -1,4 +1,4 @@
-"""Cria as quatro tabelas da aula, do jeito que o professor desenhou.
+"""Cria as quatro tabelas da aula, do jeito que o professor Clebson Souza desenhou.
 
 Fonte: sql/criar_atualizar_alterar_deletar.sql (seção "CRIAÇÃO DE TABELAS").
 O diagrama das relações está em sql/relacao_tabelas.png:
