@@ -1,105 +1,161 @@
 # SQL SCTEC
 
-**Aqui vive um agente de Loop Engineering** (DeepSeek Flash): ele melhora sistemas em
-**ciclos contínuos e verificáveis** — lê o objetivo, propõe UMA mudança pequena, testa,
-mede, decide (mantém ou reverte) e registra. Sem intervenção humana a cada passo.
+Estudo de SQL na prática: crio o banco no PostgreSQL, monto as tabelas e carrego
+dados de vendas para treinar consultas. Nada de exemplo solto — o banco roda na
+minha máquina.
 
-Este repositório **é o modelo em si** — o Loop Engineer completo (contrato, regras de ouro,
-ferramentas de verificação e agente), pronto para receber um sistema alvo e rodar ciclos.
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 
----
+## Classificação
 
-**Autor:** George Herman Becker
-**Gestão em Tecnologia da Informação**
+| Campo | Valor |
+|---|---|
+| **Propósito** | Praticar SQL de verdade em um banco de vendas local: criar, carregar, conferir e responder exercícios com dado real. |
+| **Maturidade** | MVP local — os scripts rodam de ponta a ponta; sem CI e sem suíte de testes automatizada. |
+| **O que está sendo treinado** | DDL/DML, `JOIN`, `NULL`, agregação, CTE, `VIEW` e mensagem de erro que ensina em vez de assustar. |
+| **Quem usaria** | Iniciante em SQL/Python que quer um banco real para treinar; quem procura um exemplo de carga local com diagnóstico. |
 
+## Metodologia Loop
 
-**Apoie o autor:**
-- **PIX:** `a8b68e14-edfe-4450-88f2-c2af4aca2a6c`
-- **Buy Me a Coffee:** <https://buymeacoffee.com/georgehbecker>
-- **LinkedIn:** <https://www.linkedin.com/in/georgehbecker/>
+O projeto nasceu do modelo [`projeto_loop`](https://github.com/Georgebecker/projeto_loop) e usa
+**Loop Engineering**: hipótese → mudança pequena → teste → métrica → ACEITO/REJEITADO.
+Este projeto não foi feito no "achismo": cada consulta foi executada e conferida contra o
+banco. O contrato (`program.md`) e a configuração de máquina (`config_loop.json`) vivem em
+[`meu-loop-agente/`](meu-loop-agente/).
 
----
+## O que tem aqui
 
-## Loop Engineering — o coração do projeto
-
-Um agente opera em ciclos: lê o contrato (`program.md`), propõe **UMA** hipótese pequena,
-aplica a mudança, roda a verificação, **mede a métrica principal** e decide —
-**ACEITO** (mantém e atualiza a linha de base) ou **REJEITADO** (reverte na hora) —
-registrando tudo no log. O ciclo repete até a meta, dentro de limites definidos.
-
-**Um ciclo de verdade, do começo ao fim (exemplo):**
-
-```
-Iteração 1
-- Hipótese: trocar a biblioteca moment.js por date-fns
-- Arquivos: workspace/lib/date.ts, workspace/package.json
-- Métrica antes: 312 kB  →  depois: 298 kB  (melhoria de 4,49%)
-- Comandos de verificação: todos passaram
-- Decisão: ACEITO — a linha de base vira 298 kB; o próximo ciclo parte daqui
-
-Iteração 2
-- Hipótese: remover um import não utilizado de lodash
-- Métrica antes: 298 kB  →  depois: 298 kB  (não melhorou)
-- Decisão: REJEITADO — a mudança é revertida e nada entra na linha de base
-```
-
-**As vantagens na prática:**
-
-- **Melhoria medida, não "achada":** cada iteração tem número antes/depois; o que não melhora é revertido.
-- **Zero regressão silenciosa:** a linha de base só avança quando a métrica melhora de verdade.
-- **Rede de segurança total:** hipótese pequena + ponto de retorno antes de cada ciclo — reverter é um comando só.
-- **Decisão objetiva:** critérios de aceite/rejeição escritos no contrato — não é opinião nem promessa da IA.
-- **Conhecimento que não se perde:** o `log.md` guarda cada tentativa (hipótese, arquivos, métricas, decisão).
-- **Autonomia sem risco:** o agente só mexe no que o contrato permite (dentro de `workspace/`); o resto é proibido e bloqueado.
-- **Ganho acumulado:** melhorias aceitas se somam — o avanço compõe a cada ciclo.
-- **Custo controlado:** limites de parada (meta, iterações, rejeições seguidas) e temperatura baixa (consistência).
-- **Um contrato, dois "cérebros":** funciona hoje com o agente do chat e amanhã com o runner autônomo (API DeepSeek).
-
-**Onde está:** `meu-loop-agente/` — contrato (`program.md`), configuração de máquina
-(`config_loop.json`), linha de base (`baseline.json`), log (`log.md`), comportamento do
-agente (`system_prompt.md`) e o verificador (`verificar_iteracao.py`).
-Guia de uso: [`meu-loop-agente/README.md`](meu-loop-agente/README.md).
-
----
-
-## O que tem aqui (por enquanto)
-
-- `docs/REGRAS_DE_OURO.md` — as melhores regras, sintetizadas, para todo projeto de dados (Python + SQL + arquitetura moderna).
-- `meu-loop-agente/` — **o coração do projeto:** o agente de Loop Engineering (contrato, métrica, log e verificador para ciclos de melhoria contínua; ele só mexe em `meu-loop-agente/workspace/`).
-- `.env` / `.env.example` — configuração pronta (caminhos, banco de dados, APIs), sem segredo no repositório.
-- `.githooks/` — ganchos de proteção do git: bloqueiam o `.env` no commit **e** no envio ao remoto (ativar em um clone novo: `git config core.hooksPath .githooks` ou `.githooks\instalar.ps1`).
-- Pastas-base prontas para crescer: `data/raw`, `data/processed`, `data/descartados`, `notebooks`.
-
-## Estrutura prevista (vai evoluir com o projeto)
-
-```
-sql_sctec/
-├── .env / .env.example        # configuração (nunca commitar o .env)
-├── .githooks/                 # ganchos de proteção (bloqueiam .env no commit e no envio)
-├── README.md                  # este arquivo
-├── docs/                      # documentação e regras de ouro
-├── meu-loop-agente/           # agente de Loop Engineering (contrato, log, workspace, verificador)
-├── data/
-│   ├── raw/                   # dados brutos (nunca alterar)
-│   ├── processed/             # dados tratados/limpos
-│   └── descartados/           # fora de circulação (nunca apagar)
-├── notebooks/                 # análises exploratórias (.ipynb)
-├── src/                       # código reutilizável (cresce depois)
-└── sql/                       # consultas e schemas SQL (cresce depois)
+```text
+sql/                    aulas, exercício e respostas (exercicio_sql_respostas.sql)
+meu-loop-agente/        contrato e verificador do Loop Engineering
+docs/                   TELAS.md (capturas) e ACHADOS.md (problemas encontrados)
+img/                    capturas reais do terminal
+config.py               conexão com o PostgreSQL, valores lidos do .env
+teste_conexao.py        o Python fala com o banco?
+criar_banco.py          cria o banco sctec_estudos, se ainda não existir
+criar_tabela.py         clientes, produtos, vendas e status_vendas
+inserir_dados.py        base da aula + volume gerado
+verificar_dados.py      contagens e consultas de exemplo
+resolver_exercicios.py  executa as 7 respostas e mostra o resultado
 ```
 
-## Requisitos
+## Como rodar
 
-- **Python 3.8+** — o verificador do agente usa somente a biblioteca padrão (sem dependências externas por enquanto; veja `requirements.txt`).
-- **Git** — com os ganchos de proteção ativos (`git config core.hooksPath .githooks`).
-- **Node.js** — opcional; necessário apenas se o projeto alvo for o exemplo Next.js do `program.md`.
+Requisitos: PostgreSQL 18 (testado no 18.4) e Python 3.8+ (testado no 3.14.6).
 
-## Comece por aqui
+```powershell
+pip install -r requirements.txt
+python teste_conexao.py     # o Python fala com o banco?
+python criar_banco.py       # cria o banco sctec_estudos
+python criar_tabela.py      # clientes, produtos, vendas e status_vendas
+python inserir_dados.py     # base da aula + volume gerado
+python verificar_dados.py   # contagens e consultas de exemplo
+python resolver_exercicios.py            # as 7 questões
+python resolver_exercicios.py -q 5       # só a questão 5
+python resolver_exercicios.py -q 7 --mostrar-sql
+```
 
-1. Leia [`docs/REGRAS_DE_OURO.md`](docs/REGRAS_DE_OURO.md) — é o contrato do projeto (a **Parte IV** é o guia do agente de Loop Engineering).
-2. Para operar o agente: leia [`meu-loop-agente/README.md`](meu-loop-agente/README.md) — contrato, comandos e como rodar um ciclo.
-3. O `.env` já está criado neste projeto (e nunca vai ao git); em um clone novo, copie `.env.example` para `.env` e ajuste os valores (caminhos, banco, chaves).
-4. Use `data/raw` para o que vier bruto e `data/processed` só para o que for tratado e validado.
-5. Nunca apague dado: se não servir mais, mova para uma pasta de descarte (ex.: `data/descartados/`).
+A senha fica em `DB_SENHA`, no meu `.env` (nunca versionado). Se o serviço estiver
+parado: `services.msc > postgresql-x64-18 > Iniciar` (precisa de administrador).
+Para ver o estado do ciclo: `python meu-loop-agente/verificar_iteracao.py estado`
+(guia em [`meu-loop-agente/README.md`](meu-loop-agente/README.md)).
+
+## Capturas
+
+![Terminal confirmando PostgreSQL 18.4 e as quatro tabelas](img/03-conexao-e-estrutura.png)
+
+*`teste_conexao.py` → `criar_banco.py` → `criar_tabela.py`: conexão, banco e tabelas prontos.*
+
+![Terminal com contagens e três consultas de exemplo](img/05-verificar-dados.png)
+
+*`verificar_dados.py` conta as linhas e roda três consultas com `JOIN`. O `ENTREGUE`
+repetido no resumo é um dos problemas encontrados.*
+
+![Terminal com erro de conexão explicado em português](img/06-erro-amigavel.png)
+
+*Com `DB_HOST` inacessível, o programa explica o que falhou e o que fazer — sem stack trace.*
+
+![Terminal com o ranking de clientes acima de R$ 2.000](img/09-questao-04.png)
+
+*Questão 4: `JOIN` + `GROUP BY` + `HAVING SUM(...) > 2000`, ordenado pelo maior gasto.*
+
+![Terminal criando a view e consultando as vendas mais recentes](img/12-questao-07.png)
+
+*Questão 7: a view `vw_relatorio_vendas` mantém vendas sem status e revela datas de
+status no futuro.*
+
+As outras cinco capturas, com legenda, estão em [`docs/TELAS.md`](docs/TELAS.md).
+
+## Exercícios resolvidos
+
+As sete questões de [`sql/exercicio_sql.sql`](sql/exercicio_sql.sql) estão respondidas em
+[`sql/exercicio_sql_respostas.sql`](sql/exercicio_sql_respostas.sql) e podem ser executadas
+uma a uma com `resolver_exercicios.py`.
+
+1. **Dados ausentes** — `IS NULL` + `email = ''`, ordenado por cliente.
+2. **Texto** — `TRIM` + `UPPER` geram `produto_tratado` sem alterar a tabela.
+3. **Vendas por período** — `DATE_TRUNC` do mês e `SUM` que ignora nulos.
+4. **Vendas por cliente** — `JOIN` + `HAVING SUM(...) > 2000`.
+5. **Status faltando** — `NOT EXISTS`/`EXISTS` + `CASE` (`SEM REGISTRO` / `STATUS NULO`).
+6. **Acima da média** — duas CTEs: gasto por cliente e média dos totais.
+7. **View** — `vw_relatorio_vendas` com `LEFT JOIN` e `COALESCE`.
+
+## Achados dos testes
+
+Os testes acharam problemas **no dado**, não no código. Cada um tem consulta de
+reprodução e correção sugerida em [`docs/ACHADOS.md`](docs/ACHADOS.md):
+
+- 3 status fora do padrão (`pago`, `entregue`, `ENTREGUE `) quebram o resumo por status.
+- 13 vendas sem histórico de status e 1 com `status` nulo.
+- 3 status com data futura (até 05/12/2026, com "hoje" em 25/11/2026).
+- 77 vendas anteriores à data de cadastro do cliente.
+- 9 vendas com `valor_total` nulo.
+- 2 produtos com espaço nas pontas, 2 nomes com espaço duplo e 1 em minúsculas.
+- 1 cliente com `cidade` nula, 2 com `idade` nula e 1 com `email` vazio (este é proposital).
+
+## 🚀 Convite à interação
+
+**Iniciantes:** rode os scripts e tente quebrar as consultas. As tarefas com a tag
+`good first issue` existem para isso — melhorar uma mensagem de erro, escrever um teste
+simples — e eu reviso e ajudo no PR.
+
+**Colegas de programação:** achou um `JOIN` que pode virar CTE, uma consulta mais rápida
+ou um caso de dado que eu não previ? Abra uma Issue ou mande um PR. Os achados de
+[`docs/ACHADOS.md`](docs/ACHADOS.md) são um bom ponto de partida.
+
+**Recrutadores e visitantes:** este é um projeto real de estudo, com código, banco local,
+capturas de terminal e registro honesto de limitações — não um tutorial copiado.
+
+## Transparência e limitações
+
+- É um **MVP local**: depende de um PostgreSQL na minha máquina; não há deploy nem CI.
+- As inconsistências de [ACHADOS.md](docs/ACHADOS.md) **não foram corrigidas** — parte é
+  material do exercício. Corrigir o gerador é o próximo ciclo.
+- A view `vw_relatorio_vendas` devolve uma linha por status da venda (666 linhas para 230
+  vendas); quem for somar `valor_total` nela precisa agrupar por venda.
+- A senha do banco fica só no `.env` (fora do git); não há autenticação de aplicação.
+- Não existe suíte automatizada: a verificação é feita pelos scripts e comparada com a
+  saída documentada em [`docs/TELAS.md`](docs/TELAS.md).
+
+## Origem
+
+Nasceu do modelo `projeto_loop` e segue o Loop Engineering: cada mudança é uma
+hipótese pequena, testada e medida antes de entrar.
 
 ---
+**George Herman Becker** · [LinkedIn](https://www.linkedin.com/in/georgehbecker/) · [Buy Me a Coffee](https://buymeacoffee.com/georgehbecker)
+PIX: `a8b68e14-edfe-4450-88f2-c2af4aca2a6c`
+
+## Tags sugeridas (GitHub topics)
+
+```text
+python
+sql
+postgresql
+data-analysis
+loop-engineering
+dados-didaticos
+```
