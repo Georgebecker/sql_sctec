@@ -131,6 +131,9 @@ Antes de culpar a sessão por lentidão, identifique o modelo (`modelo-ativo.ps1
 **R36. Chave de API só na máquina local, nunca em arquivo versionado.**
 Nenhum valor de chave — DeepSeek, OpenAI, Google, Hugging Face, token, senha, DSN ou chave privada — em `.env.example`, README, código, issue, print ou log. `.env` é local e pode guardar o valor; o preferível é a variável de ambiente do usuário do Windows (escopo `User`). O código lê com `os.getenv`. Nunca imprimir o valor em resposta, log ou commit; nunca commitar `.env`; nunca usar `git add -f` em arquivo de segredo. Ferramentas: `segredos.ps1 -Listar` (só nomes), `-Definir NOME` (grava sem exibir), `-ConferirArquivos` (audita), `-MigrarArquivos` (move para o ambiente sem descartar valor em conflito).
 
+**R37. Um problema resolvido, um commit.**
+Verificação primeiro, commit depois: com o teste verde e o número conferido, registre o que foi feito em **commits separados** — um por problema resolvido, um por módulo concluído. Commit único e gigante esconde o erro dentro do sucesso e apaga a evolução do trabalho; a sequência de commits pequenos mostra a ordem das decisões, permite reverter só o que quebrou e serve de histórico para quem retomar meses depois. A mensagem diz **o que** mudou e **por quê** (a hipótese), em português. Nada de commitar o que ainda não foi verificado, e nada de coautoria de IA no trailer.
+
 ---
 
 ## Qualidade de dados — o checklist antes de usar qualquer base
