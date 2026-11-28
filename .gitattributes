@@ -1,1 +1,6 @@
 .githooks/* text eol=lf
+
+# Material de aula copiado do repositorio do professor: e codigo de terceiro e nao
+# deve definir a linguagem deste projeto. Sem esta linha, os notebooks dele (2,6 MB)
+# fazem o GitHub exibir "Jupyter Notebook" no lugar de SQL/Python.
+material_professor/** linguist-vendored
