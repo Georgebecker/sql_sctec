@@ -43,6 +43,11 @@ inserir_dados.py        base da aula + volume gerado
 verificar_dados.py      contagens e consultas de exemplo
 resolver_exercicios.py  executa as 7 respostas e mostra o resultado
 consulta_sqlalchemy.py  leva a view para um DataFrame (SQLAlchemy + pandas)
+pipeline_criar_banco.py banco sctec_pipeline + tabelas raw_* e silver_* (ETL)
+pipeline_extrair.py     baixa/abre o zip e carrega os CSVs na camada RAW
+pipeline_transformar.py converte RAW em SILVER (data, valor, total, duração)
+pipeline_analisar.py    4 perguntas de negócio + gráficos em saidas/pipeline/
+pipeline_dados_teste.py gera um zip pequeno no formato do professor, para testar
 ```
 
 ## Como rodar
@@ -113,6 +118,33 @@ com a minha, questão por questão, e anotei onde o caminho dele é melhor — e
 6. **Acima da média** — duas CTEs: gasto por cliente e média dos totais.
 7. **View** — `vw_relatorio_vendas` com `LEFT JOIN` e `COALESCE`.
 
+## Pipeline de dados avançado (ETL em camadas)
+
+É o módulo novo do professor, que eu adaptei para rodar daqui: baixa um zip de CSV, joga
+o texto cru na camada **RAW**, converte para **SILVER** (data, valor, total, duração) e
+responde quatro perguntas com gráfico. O banco é separado (`sctec_pipeline`), com o mesmo
+usuário e senha do projeto — só o nome muda.
+
+```powershell
+python pipeline_criar_banco.py     # cria o banco e as 8 tabelas
+python pipeline_extrair.py         # zip do Drive -> camada RAW
+python pipeline_transformar.py     # RAW -> SILVER
+python pipeline_analisar.py        # gráficos em saidas/pipeline/
+```
+
+Se o download do Drive falhar (foi o que aconteceu aqui), dá para testar sem ele:
+
+```powershell
+python pipeline_dados_teste.py                         # zip pequeno, no mesmo formato
+python pipeline_extrair.py --zip data/raw/bases_teste.zip
+python pipeline_transformar.py
+python pipeline_analisar.py
+```
+
+Rodar extrair/transformar duas vezes **não duplica** nada: a extração faz `TRUNCATE` e a
+transformação limpa a SILVER antes de encher de novo. Conferi rodando duas vezes — as
+contagens ficaram iguais.
+
 ## Achados dos testes
 
 Os testes acharam problemas **no dado**, não no código. Cada um tem consulta de
@@ -154,6 +186,11 @@ capturas de terminal e registro honesto de limitações — não um tutorial cop
   pandas + SQLAlchemy funciona, montei um SQLite temporário e rodei a mesma chamada. O
   que **não** foi testado é rodar contra este banco: o serviço PostgreSQL estava parado e
   eu não tinha permissão de administrador para iniciar.
+
+- O pipeline avançado foi validado com **dado sintético** (40 viagens, 65 gastos, 40
+  embarques, 53 trechos), porque o download do zip do Google Drive é bloqueado na minha
+  rede. O código roda igual com o dado real — o que falta é o arquivo em
+  `data/raw/bases.zip`. Os números dos gráficos atuais não representam viagens reais.
 
 ## Créditos e fonte do material
 
