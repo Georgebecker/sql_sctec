@@ -1,0 +1,17 @@
+Última atualização no repositório do professor
+Origem: clebsonsouza-ctrl/analise_dados_python_t7 (curso Análise de Dados com Python — Turma 7)
+
+Pasta:  SQL
+Data:   2026-11-26
+Commit: 632d1f7
+
+Critério: último commit que alterou o conteúdo da pasta SQL/ do professor.
+Commits que apenas criaram ou apagaram "txt.txt" de teste são ignorados.
+
+Atenção: esta pasta mistura duas origens — os arquivos do professor
+(comandos_essenciais.sql, comandos_avancados.sql, criar_atualizar_alterar_deletar.sql,
+exercicio_sql.sql, exercicio_sql_resolvido.sql, relacao_tabelas.png) e os arquivos
+meus (exercicio_sql_respostas.sql, LEIA-ME.md). A data acima refere-se só aos do
+professor. Detalhes em LEIA-ME.md.
+
+Conferido em 27/11/2026.

@@ -1,0 +1,12 @@
+Última atualização no repositório do professor
+Origem: clebsonsouza-ctrl/analise_dados_python_t7 (curso Análise de Dados com Python — Turma 7)
+
+Pasta:  conexao_postgresql
+Data:   2026-11-25
+Commit: 9f104a7
+
+Critério: último commit que alterou o conteúdo desta pasta. Commits que apenas
+criaram ou apagaram "txt.txt" de teste são ignorados.
+
+Conferido em 27/11/2026. Para re-sincronizar, veja ../LEIA-ME.md (seção
+"Como atualizar").

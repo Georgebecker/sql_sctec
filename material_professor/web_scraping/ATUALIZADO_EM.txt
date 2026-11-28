@@ -1,0 +1,12 @@
+Última atualização no repositório do professor
+Origem: clebsonsouza-ctrl/analise_dados_python_t7 (curso Análise de Dados com Python — Turma 7)
+
+Pasta:  web_scraping
+Data:   2026-10-26
+Commit: 1331d49
+
+Critério: último commit que alterou o conteúdo desta pasta. Commits que apenas
+criaram ou apagaram "txt.txt" de teste são ignorados.
+
+Conferido em 27/11/2026. Para re-sincronizar, veja ../LEIA-ME.md (seção
+"Como atualizar").
