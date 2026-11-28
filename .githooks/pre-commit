@@ -20,10 +20,14 @@ PADRAO='sk-[A-Za-z0-9]{24,}|sk-proj-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{33,}|hf
 EXCECOES='example|exemplo|placeholder|sua_chave|sua-chave|changeme|seu_token|xxx'
 
 # ---- barreira 1: arquivo de segredo (.env e variantes) ----
-arquivos_segredo=$(git diff --cached --name-only --diff-filter=ACM | awk '
+# `-c core.quotePath=false` evita que o git entregue caminho com acento entre
+# aspas e com \303\247 no lugar da letra — sem isso, um ".env.example" dentro de
+# pasta com acento (ex.: "avançado") era confundido com ".env.algo" e bloqueado.
+arquivos_segredo=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACM | awk '
 {
     n = split($0, partes, "/")
     base = partes[n]
+    gsub(/^"|"$/, "", base)
     if (base ~ /^\.env$/)  { print; next }
     if (base ~ /^\.env\./ && base != ".env.example") { print }
 }
@@ -31,23 +35,24 @@ arquivos_segredo=$(git diff --cached --name-only --diff-filter=ACM | awk '
 
 if [ -n "$arquivos_segredo" ]; then
     echo "" >&2
-    echo "BLOQUEADO: arquivo(s) de segredo (.env) nao podem ir para o git." >&2
+    echo "BLOQUEADO pelo NOME do arquivo: arquivo .env nao entra no git." >&2
     echo "$arquivos_segredo" | sed 's/^/  -> /' >&2
     echo "" >&2
-    echo "Como corrigir (escolha o seu caso):" >&2
-    echo "  1) Nunca commitado antes:  git rm --cached <arquivo>" >&2
-    echo "  2) Ja commitado por engano: remova do indice, reescreva o historico" >&2
-    echo "     e revogue as chaves na origem imediatamente." >&2
+    echo "Isto NAO quer dizer que uma chave vazou: o gancho olhou so o nome do" >&2
+    echo "arquivo, nao leu nenhum valor. O unico nome liberado e .env.example" >&2
+    echo "(modelo, sem valores)." >&2
     echo "" >&2
-    echo "Lembrete: o valor da chave fica na variavel de ambiente do usuario." >&2
-    echo "  segredos.ps1 -Definir DEEPSEEK_API_KEY" >&2
+    echo "O que fazer:" >&2
+    echo "  1) Se o arquivo tem valor de verdade:  git rm --cached <arquivo>" >&2
+    echo "     (o arquivo continua no disco, apenas sai do commit)" >&2
+    echo "  2) Se e um MODELO sem valores: renomeie para .env.example" >&2
     echo "" >&2
     exit 1
 fi
 
 # ---- barreira 2: valor de chave nas linhas adicionadas ----
 # Reporta somente o nome do arquivo (nunca o valor encontrado).
-suspeitos=$(git diff --cached -U0 --diff-filter=ACM 2>/dev/null \
+suspeitos=$(git -c core.quotePath=false diff --cached -U0 --diff-filter=ACM 2>/dev/null \
     | awk -v re="$PADRAO" -v ex="$EXCECOES" '
         /^\+\+\+ / { arquivo = substr($0, 7); sub(/^b\//, "", arquivo); next }
         /^\+\+\+/  { next }
@@ -59,16 +64,19 @@ suspeitos=$(git diff --cached -U0 --diff-filter=ACM 2>/dev/null \
 
 if [ -n "$suspeitos" ]; then
     echo "" >&2
-    echo "BLOQUEADO: arquivo(s) com valor de CHAVE/SEGREDO no commit." >&2
+    echo "BLOQUEADO: linha com cara de CHAVE/SEGREDO no commit." >&2
     echo "$suspeitos" | sed 's/^/  -> /' >&2
     echo "" >&2
-    echo "REGRA DE OURO: nenhum arquivo guarda valor de chave (DeepSeek, OpenAI," >&2
-    echo "Google, Hugging Face, token, senha, DSN ou chave privada)." >&2
-    echo "Tire o valor do arquivo e deixe so a variavel de ambiente do usuario:" >&2
-    echo "  segredos.ps1 -Definir NOME_DA_CHAVE" >&2
+    echo "Aqui sim ha motivo: o gancho encontrou um valor com formato de chave no" >&2
+    echo "texto adicionado. O valor nao aparece na tela, para nao espalhar o segredo." >&2
     echo "" >&2
-    echo "Se for falso positivo (exemplo em documentacao ou teste), ajuste a linha" >&2
-    echo "para nao parecer chave real. Chave exposta e chave queimada: revogue na origem." >&2
+    echo "O que fazer:" >&2
+    echo "  1) Tire o valor do arquivo e deixe so a variavel de ambiente do usuario:" >&2
+    echo "       segredos.ps1 -Definir NOME_DA_CHAVE" >&2
+    echo "  2) Se esse valor ja foi enviado antes, revogue a chave na origem e gere" >&2
+    echo "     outra: valor publicado conta como queimado." >&2
+    echo "  3) Se for exemplo em documentacao, deixe o texto obviamente ficticio" >&2
+    echo "     (sua_chave, exemplo, changeme)." >&2
     echo "" >&2
     exit 1
 fi

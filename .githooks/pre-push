@@ -37,7 +37,7 @@ do
     do
         # ---- barreira 1: arquivo de segredo no commit ----
         # --root inclui o primeiro commit do repositorio (que nao tem pai)
-        arquivos=$(git diff-tree --root --no-commit-id --name-only -r "$commit" 2>/dev/null \
+        arquivos=$(git -c core.quotePath=false diff-tree --root --no-commit-id --name-only -r "$commit" 2>/dev/null \
             | grep -E '(^|/)\.env($|\.)' \
             | grep -vE '(^|/)\.env\.example$')
 
@@ -54,7 +54,7 @@ do
         fi
 
         # ---- barreira 2: valor de chave nas linhas adicionadas ----
-        valores=$(git show --format= --unified=0 --no-color "$commit" 2>/dev/null \
+        valores=$(git -c core.quotePath=false show --format= --unified=0 --no-color "$commit" 2>/dev/null \
             | awk -v re="$PADRAO" -v ex="$EXCECOES" '
                 /^\+\+\+ / { arquivo = substr($0, 7); sub(/^b\//, "", arquivo); next }
                 /^\+\+\+/  { next }
