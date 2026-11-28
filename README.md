@@ -44,7 +44,7 @@ verificar_dados.py        contagens e consultas de exemplo
 resolver_exercicios.py    executa as 7 respostas
 consulta_sqlalchemy.py    view no pandas (SQLAlchemy)
 material_professor/       módulos do curso copiados do repositório do professor
-docs/                     ACHADOS.md, TELAS.md, FONTE_DO_MATERIAL.md
+docs/                     ACHADOS.md, TELAS.md, FONTE_DO_MATERIAL.md, AMBIENTE.md
 img/                      capturas reais do terminal
 ```
 
@@ -73,7 +73,9 @@ python pipeline_analisar.py      # gráficos em saidas/pipeline/
 ```
 
 A senha fica em `DB_SENHA`, no meu `.env` (nunca versionado). Se o serviço estiver
-parado: `services.msc > postgresql-x64-18 > Iniciar`.
+parado e você não tiver administrador, o passo a passo que funciona está em
+[`docs/AMBIENTE.md`](docs/AMBIENTE.md) — inclusive como subir um cluster de teste em
+outra porta sem atrapalhar a 5432.
 
 ## O que deu errado no caminho (e como resolvi)
 
