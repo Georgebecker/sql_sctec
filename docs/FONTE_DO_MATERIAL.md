@@ -28,17 +28,21 @@ A conferência foi feita comparando o hash do conteúdo local com o blob do GitH
 
 ## O que é meu, a partir dessa base
 
-- `config.py`, `teste_conexao.py`, `criar_banco.py`, `criar_tabela.py`,
-  `inserir_dados.py`, `verificar_dados.py`, `resolver_exercicios.py` e
-  `consulta_sqlalchemy.py` (este último inspirado no notebook novo de SQLAlchemy).
-- `sql/exercicio_sql_respostas.sql` — respostas das 7 questões do professor.
-- Volume gerado na carga (60 clientes, 18 produtos, 200 vendas e status).
-- `docs/`, `img/` e o `README.md` deste projeto.
+- Os scripts que eu escrevi: `config.py`, `teste_conexao.py`, `criar_banco.py`,
+  `criar_tabela.py`, `inserir_dados.py`, `verificar_dados.py`,
+  `resolver_exercicios.py` e `consulta_sqlalchemy.py` (este último saiu do notebook
+  novo de SQLAlchemy dele).
+- `sql/exercicio_sql_respostas.sql` — as minhas respostas das 7 questões.
+- O volume que a carga gera (60 clientes, 18 produtos, 200 vendas e status).
+- `docs/`, `img/` e o `README.md`.
 
 ## Última checagem de novidades (27/11/2026)
 
-O professor mexeu no repositório em **25 e 26/11/2026** e trouxe três novidades, todas
-já copiadas:
+O que eu fiz: clonei o repositório dele de novo e comparei arquivo por arquivo pelo
+hash. Não confiei em nome nem em tamanho — tentar pelo tamanho me enganaria, porque um
+notebook regravado muda de tamanho sem mudar de conteúdo útil.
+
+O que achei: três novidades, todas já copiadas.
 
 | Novidade | Onde ficou aqui | Commit da origem |
 |---|---|---|
@@ -46,8 +50,12 @@ já copiadas:
 | `conexao_postgresql/06_consulta_sqlachemy.ipynb` — lê uma view com SQLAlchemy + pandas | [`material_professor/conexao_postgresql/`](../material_professor/conexao_postgresql) | `9f104a7` |
 | `pipeline_de_dados_avançado/` — módulo novo de ETL RAW → SILVER | [`material_professor/pipeline_de_dados_avançado/`](../material_professor/pipeline_de_dados_avançado) | `62f23db` |
 
-Hashes dos arquivos novos (blob do git, `git hash-object --no-filters`, conferidos
-contra o clone da origem):
+Outra saída que eu considerei: copiar as pastas inteiras por cima das que já estavam
+aqui. Funcionaria, mas eu perderia a resposta para "o que ele mudou desta vez" e o
+commit ficaria gigante sem precisar — foi justamente o que aconteceu na primeira vez que
+trouxe esse material.
+
+Os hashes dos arquivos novos, para quem quiser repetir a conferência:
 
 | Arquivo local | Tamanho | SHA do blob |
 |---|---:|---|
@@ -62,42 +70,44 @@ contra o clone da origem):
 | `material_professor/pipeline_de_dados_avançado/relacao_tabelas.png` | 629.494 B | `d3383699ecfcd5c5e7eb9cca5eec26b35575ca70` |
 | `material_professor/pipeline_de_dados_avançado/.gitignore` | 62 B | `97cb8b2d05d7ac0200d6329bf8e65bd5c0d89795` |
 
-Dois arquivos da origem **não** foram trazidos, de propósito:
+Dois arquivos da origem ficaram de fora, e foi de propósito:
 
-- `pipeline_de_dados_avançado/.env` — continha a senha do banco dele. No lugar existe
-  `.env.example`, com os mesmos nomes de variável e nenhum valor.
-- `pipeline_de_dados_avançado/3_analise.ipynb` — o professor **apagou** esse arquivo
-  (commit `cdcbfd9`) antes de publicar o módulo. O módulo termina na camada SILVER.
+- `pipeline_de_dados_avançado/.env` — tinha a senha do banco dele. No lugar coloquei
+  `.env.example`, com os mesmos nomes de variável e nenhum valor. Como resolvi: copiei o
+  arquivo modelo e apaguei os valores. Outra saída seria copiar o `.env` e trocar a
+  senha dentro; não quis, porque o histórico do git guarda tudo que já entrou, e senha
+  no histórico fica lá para sempre.
+- `pipeline_de_dados_avançado/3_analise.ipynb` — ele subiu e depois **apagou** esse
+  arquivo (commit `cdcbfd9`). Então não existe o passo de análise para eu copiar: o
+  módulo dele termina na camada SILVER.
 
-Nada mais mudou: os 50 arquivos copiados em 25/11 continuam com hash idêntico ao da
+O resto não mudou: os 50 arquivos copiados em 25/11 continuam com hash idêntico ao da
 origem.
 
-Antes disso, em 24/11/2026 (commits `fc9b696` e `d4d60e1`), ele havia adicionado
+Antes disso, em 24/11/2026 (commits `fc9b696` e `d4d60e1`), ele tinha adicionado
 `03_criar_tabela.py`, `04_inserir_dados.py`, `05_selecionar_dados.py` e `aula_02.ipynb`
-em `conexao_postgresql/` — já copiados naquela data.
+em `conexao_postgresql/` — esses já vieram na cópia daquela data.
 
 ### Material em `material_professor/` (versão `632d1f7`)
 
-Foram copiados para [`material_professor/`](../material_professor):
-`api_TSE/`, `conexao_postgresql/`, `exercicio_01/`, `exercicio_02/`,
-`funcoes_e_modularizacao/`, `introcucao_classes/`,
+Estão lá as 12 pastas do curso: `api_TSE/`, `conexao_postgresql/`, `exercicio_01/`,
+`exercicio_02/`, `funcoes_e_modularizacao/`, `introcucao_classes/`,
 `logica_programacao_modulos_iniciais_python/`, `modulo_numpy/`, `modulo_pandas/`,
 `pipeline_de_dados_avançado/`, `pipeline_de_dados_simples/` e `web_scraping/`.
 
-São 62 arquivos de material, cerca de 17,1 MB — mais os 12 marcadores
-`ATUALIZADO_EM.txt`, um por pasta. Sessenta são cópias exatas, conferidas por hash;
-as exceções são `conexao_postgresql/config.py` (a senha literal foi trocada pela
-leitura de `DB_SENHA`), o `.env` (substituído por `.env.example`) e os marcadores de
-data. As divergências estão anotadas em
-[`material_professor/LEIA-ME.md`](../material_professor/LEIA-ME.md), que também traz a
-**tabela por data** — a pasta mais recente é a `SQL/` (26/11/2026).
+Conta fechada: 62 arquivos de material (uns 17,1 MB — as planilhas do TSE pesam mais) e
+12 marcadores `ATUALIZADO_EM.txt`, um por pasta. Desses 62, 60 são cópia exata conferida
+por hash; as exceções são o `config.py` do `conexao_postgresql` (a senha saiu do arquivo)
+e o `.env`, que virou `.env.example`. O porquê de cada uma está em
+[`material_professor/LEIA-ME.md`](../material_professor/LEIA-ME.md), junto com a tabela
+de datas — a pasta mais recente é a `SQL/` (26/11/2026).
 
 ## Licença e uso
 
-**Deste projeto:** uso restrito aos alunos do curso SCTEC — ver [`../LICENSE`](../LICENSE).
-Não é open source: proíbe fim comercial e redistribuição para quem não é aluno do curso.
+**Deste projeto:** só aluno do curso SCTEC pode usar — ver [`../LICENSE`](../LICENSE).
+Não é open source: ninguém pode vender nem repassar para quem não é do curso.
 
-**Do professor:** o repositório dele **não declara licença**. Por isso o material fica
-aqui apenas como apoio de estudo do curso, com crédito e link para a origem, e não é
-coberto pela licença deste projeto. Se ele publicar uma licença, este arquivo deve ser
+**Do professor:** o repositório dele **não declara licença nenhuma**. Por isso o material
+dele fica aqui só como apoio de estudo, com crédito e link para a origem, e não entra na
+licença deste projeto. Se um dia ele publicar uma licença, este arquivo precisa ser
 atualizado.

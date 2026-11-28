@@ -43,12 +43,13 @@ do
 
         if [ -n "$arquivos" ]; then
             echo "" >&2
-            echo "BLOQUEADO: o push contem arquivo(s) de segredo (.env)." >&2
+            echo "PARADO: tem arquivo com nome de .env indo para o GitHub." >&2
             echo "  commit $commit:" >&2
             echo "$arquivos" | sed 's/^/  -> /' >&2
             echo "" >&2
-            echo "REGRA DE OURO: o .env NUNCA vai para o repositorio remoto." >&2
-            echo "Remova o arquivo do commit e reescreva o historico antes de tentar de novo." >&2
+            echo "Regra do projeto: .env nao vai para o repositorio remoto." >&2
+            echo "Tire o arquivo do commit e refaca esse pedaco do historico antes de" >&2
+            echo "tentar de novo. Se nao souber o comando, peca ajuda antes de insistir." >&2
             echo "" >&2
             exit 1
         fi
@@ -66,13 +67,14 @@ do
 
         if [ -n "$valores" ]; then
             echo "" >&2
-            echo "BLOQUEADO: o push contem commit com valor de CHAVE/SEGREDO." >&2
+            echo "PARADO: tem commit com valor de chave indo para o GitHub." >&2
             echo "  commit $commit" >&2
             echo "$valores" | sed 's/^/  -> /' >&2
             echo "" >&2
-            echo "REGRA DE OURO: nenhum arquivo guarda valor de chave." >&2
-            echo "Mova o valor para a variavel de ambiente do usuario (segredos.ps1 -Definir NOME)," >&2
-            echo "reescreva o historico do commit e REVOQUE a chave na origem." >&2
+            echo "Aqui o motivo existe: o commit tem um valor no formato de chave." >&2
+            echo "Para resolver: passe o valor para a variavel de ambiente" >&2
+            echo "(segredos.ps1 -Definir NOME), refaca o commit sem ele e troque a" >&2
+            echo "chave na origem, porque o valor ja saiu do seu computador." >&2
             echo "" >&2
             exit 1
         fi
@@ -84,13 +86,14 @@ do
 
         if [ -n "$coautor" ]; then
             echo "" >&2
-            echo "BLOQUEADO: o push contem commit que credita um modelo de IA como autor." >&2
+            echo "PARADO: tem commit creditando um modelo de IA como autor." >&2
             echo "  commit $commit" >&2
             printf '%s\n' "$coautor" | sed 's/^/  -> /' >&2
             echo "" >&2
-            echo "REGRA: autoria de commit e sempre humana — a lista de contribuidores" >&2
-            echo "do GitHub deve refletir pessoas, nao ferramentas." >&2
-            echo "Reescreva a mensagem (git rebase -i / git commit --amend) e envie de novo." >&2
+            echo "A regra aqui e simples: quem assina commit e gente. A lista de" >&2
+            echo "contribuidores do GitHub deve mostrar pessoas, nao ferramenta." >&2
+            echo "Para resolver: mude a mensagem do commit (git commit --amend ou" >&2
+            echo "git rebase -i) e envie de novo." >&2
             echo "" >&2
             exit 1
         fi

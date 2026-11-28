@@ -9,10 +9,18 @@ deste projeto. Aqui estão os outros módulos do curso.
 
 ## Última atualização por pasta (mais recente primeiro)
 
-**Data** = último commit do professor que alterou o conteúdo daquela pasta. Commits que
-só criaram ou apagaram `txt.txt` de teste não contam — eles não mudam o material.
-A mesma informação se repete no arquivo `ATUALIZADO_EM.txt` dentro de cada pasta, para
-quem estiver olhando direto pelo Explorer.
+Coloquei a data em cada pasta por um motivo prático: queria saber, sem abrir arquivo
+nenhum, qual parte do curso o professor mexeu por último.
+
+Como cheguei nessa data: rodei `git log` no repositório dele, pasta por pasta, e peguei
+o último commit que mudou algo de verdade. Na primeira tentativa a conta saiu errada —
+em algumas pastas o "último commit" era só um `txt.txt` de teste que ele criou e apagou,
+e isso dava data nova para material que ele nem tocou. Passei a ignorar esses arquivos
+(`':!*.txt'`) e a data ficou honesta. Outra saída seria usar a data do clone; deixei de
+lado porque mostraria quando eu copiei, não quando ele mudou.
+
+A mesma data está escrita no `ATUALIZADO_EM.txt` dentro de cada pasta, para quem olha
+pelo Explorer e não abre este LEIA-ME.
 
 | Atualizado em | Pasta | Commit | Conteúdo |
 |---|---|---|---|
@@ -35,8 +43,9 @@ pela maior parte), mais os 12 marcadores `ATUALIZADO_EM.txt`.
 
 ## O que a conferência de 27/11/2026 encontrou
 
-O professor mexeu no repositório entre 25 e 26/11/2026 e trouxe três novidades, todas
-já copiadas para cá:
+Fui conferir se ele tinha mexido em algo desde a última cópia. Comparei arquivo por
+arquivo pelo hash (não pelo nome nem pelo tamanho) e achei três novidades, todas já
+copiadas para cá:
 
 1. `SQL/exercicio_sql_resolvido.sql` — **a resolução dele** para as 7 questões do
    exercício (fica em [`../sql/`](../sql), ao lado da minha resposta).
@@ -53,38 +62,51 @@ já copiadas para cá:
    | `config.py` | Lê o `.env` sozinho (sem `python-dotenv`), guarda `POSTGRES_CONFIG`, `ARQUIVOS`, `TAMANHO_BLOCO` |
    | `Requirements.txt` | `gdown`, `matplotlib`, `pandas`, `psycopg2-binary`, `SQLAlchemy` |
 
-   **Falta o passo 3:** o professor apagou `3_analise.ipynb` do repositório (commit
-   `cdcbfd9`), então o módulo termina na camada SILVER. Não há `3_analise.py` para
-   copiar — está registrado como limitação, não como esquecimento meu.
+   **A pasta está sem o passo 3:** ele chegou a subir um `3_analise.ipynb` e depois
+   apagou (commit `cdcbfd9`). Então o módulo dele termina na camada SILVER e não existe
+   arquivo de análise para eu copiar — deixei registrado como limitação, não é
+   esquecimento meu. Se ele publicar de novo, é só copiar e atualizar a data.
 
-## Divergências em relação ao original
+## O que mudei na cópia (e por quê)
 
-1. `conexao_postgresql/config.py` tinha a senha do PostgreSQL escrita literalmente no
-   arquivo. Como este projeto não versiona valor de segredo, a cópia lê a senha de
-   `DB_SENHA` (`.env` ou variável de ambiente) — o resto do arquivo é igual.
-2. `pipeline_de_dados_avançado/.env` **não foi copiado**: era o arquivo do professor com
-   a senha dele. No lugar existe `.env.example`, com os mesmos nomes de variável
+1. `conexao_postgresql/config.py` veio com a senha do banco escrita no próprio arquivo.
+   Aqui não guardo senha em arquivo versionado, então troquei aquela linha pela leitura
+   de `DB_SENHA`. No resto do arquivo não mexi — é essa linha que faz ele não bater byte
+   a byte com o original.
+   Outra saída: deixar como veio e simplesmente não rodar aquele config. Não quis,
+   porque senha que entra no GitHub fica no histórico para sempre.
+2. `pipeline_de_dados_avançado/.env` eu **não copiei**: era o arquivo dele, com a senha
+   dele. No lugar coloquei `.env.example`, com os mesmos cinco nomes de variável
    (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`,
-   `POSTGRES_DATABASE`) e sem nenhum valor. O `.env` de verdade você cria copiando o
-   modelo.
-3. `ATUALIZADO_EM.txt` é arquivo meu, não do professor: existe em cada pasta para
-   carregar a data da última atualização.
-4. O `.gitignore` de `pipeline_de_dados_avançado/` foi copiado como está (ignora `.env`,
-   `.zip`, `.csv`, `data/` e `__pycache__` dentro daquela pasta).
+   `POSTGRES_DATABASE`) e nenhum valor. Para usar, copie o modelo para `.env` e preencha
+   com os seus dados.
+3. `ATUALIZADO_EM.txt` é meu, não dele. Existe em cada pasta só para guardar a data.
+4. O `.gitignore` de `pipeline_de_dados_avançado/` é dele e foi copiado como estava:
+   ignora `.env`, `.zip`, `.csv`, `data/` e `__pycache__` dentro daquela pasta.
 
-Os notebooks de lógica usam senhas fictícias em exercícios (ex.: `python123`); são
-material didático, não credenciais.
+Os notebooks de lógica têm senhas inventadas nos exercícios (tipo `python123`). É
+material de aula, não credencial de ninguém.
 
-## Como atualizar
+## Como atualizar na próxima vez
+
+O roteiro que funcionou aqui:
 
 ```powershell
 git clone https://github.com/clebsonsouza-ctrl/analise_dados_python_t7.git "$env:TEMP\prof_repo"
-# 1) compare o que mudou (a data por pasta sai do próprio histórico)
+
+# 1) a data de cada pasta sai do histórico dele, ignorando os txt de teste
 cd "$env:TEMP\prof_repo"
 git log -1 --date=short --format='%ad %h' -- <pasta> ':!*.txt'
-# 2) copie as pastas desejadas de $env:TEMP\prof_repo para cá
-# 3) atualize o ATUALIZADO_EM.txt da pasta, a tabela acima e o docs/FONTE_DO_MATERIAL.md
+
+# 2) compare o que mudou antes de copiar: hash, não só nome nem tamanho
+Get-ChildItem -Recurse -File | Get-FileHash
+
+# 3) copie só o que mudou e atualize: ATUALIZADO_EM.txt da pasta, a tabela acima
+#    e o docs/FONTE_DO_MATERIAL.md
 ```
+
+Se der preguiça de comparar hash, copiar a pasta inteira também funciona — só se perde a
+informação de "o que mudou desta vez", e o commit fica grande sem precisar.
 
 Registro da conferência e da origem: [`../docs/FONTE_DO_MATERIAL.md`](../docs/FONTE_DO_MATERIAL.md).
 O repositório do professor não declara licença; o material está aqui apenas para estudo,

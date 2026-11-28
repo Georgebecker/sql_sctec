@@ -1,12 +1,15 @@
-Última atualização no repositório do professor
-Origem: clebsonsouza-ctrl/analise_dados_python_t7 (curso Análise de Dados com Python — Turma 7)
+Atualização do material do professor
+Origem: clebsonsouza-ctrl/analise_dados_python_t7
+(curso Análise de Dados com Python — Turma 7)
 
 Pasta:  exercicio_02
 Data:   2026-10-14
 Commit: 2601dbe
 
-Critério: último commit que alterou o conteúdo desta pasta. Commits que apenas
-criaram ou apagaram "txt.txt" de teste são ignorados.
+Como cheguei nessa data: peguei no histórico do repositório dele o último
+commit que mudou o conteúdo desta pasta. Os commits em que ele só criou ou
+apagou um "txt.txt" de teste ficaram de fora, porque não mudam o material —
+na primeira tentativa eu contei esses commits e a data saiu errada.
 
-Conferido em 27/11/2026. Para re-sincronizar, veja ../LEIA-ME.md (seção
-"Como atualizar").
+Conferido em 27/11/2026. Para atualizar de novo, siga o "Como atualizar na
+próxima vez" em ../LEIA-ME.md.

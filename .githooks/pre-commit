@@ -35,17 +35,17 @@ arquivos_segredo=$(git -c core.quotePath=false diff --cached --name-only --diff-
 
 if [ -n "$arquivos_segredo" ]; then
     echo "" >&2
-    echo "BLOQUEADO pelo NOME do arquivo: arquivo .env nao entra no git." >&2
+    echo "PARADO: arquivo com nome de .env nao entra no git." >&2
     echo "$arquivos_segredo" | sed 's/^/  -> /' >&2
     echo "" >&2
-    echo "Isto NAO quer dizer que uma chave vazou: o gancho olhou so o nome do" >&2
-    echo "arquivo, nao leu nenhum valor. O unico nome liberado e .env.example" >&2
-    echo "(modelo, sem valores)." >&2
+    echo "Nao quer dizer que vazou chave nenhuma: eu so olhei o nome do arquivo," >&2
+    echo "nao abri o conteudo. O unico nome que pode passar e .env.example, que e" >&2
+    echo "o modelo vazio." >&2
     echo "" >&2
-    echo "O que fazer:" >&2
-    echo "  1) Se o arquivo tem valor de verdade:  git rm --cached <arquivo>" >&2
-    echo "     (o arquivo continua no disco, apenas sai do commit)" >&2
-    echo "  2) Se e um MODELO sem valores: renomeie para .env.example" >&2
+    echo "Para resolver:" >&2
+    echo "  1) Se o arquivo tem valor de verdade: git rm --cached <arquivo>" >&2
+    echo "     (ele continua no seu disco, so sai do commit)" >&2
+    echo "  2) Se e modelo sem valor: renomeie para .env.example" >&2
     echo "" >&2
     exit 1
 fi
@@ -64,18 +64,18 @@ suspeitos=$(git -c core.quotePath=false diff --cached -U0 --diff-filter=ACM 2>/d
 
 if [ -n "$suspeitos" ]; then
     echo "" >&2
-    echo "BLOQUEADO: linha com cara de CHAVE/SEGREDO no commit." >&2
+    echo "PARADO: achei um valor com cara de chave no que ia ser commitado." >&2
     echo "$suspeitos" | sed 's/^/  -> /' >&2
     echo "" >&2
-    echo "Aqui sim ha motivo: o gancho encontrou um valor com formato de chave no" >&2
-    echo "texto adicionado. O valor nao aparece na tela, para nao espalhar o segredo." >&2
+    echo "Aqui o motivo existe de verdade: o texto adicionado tem algo no formato" >&2
+    echo "de chave. Nao mostro o valor na tela para nao espalhar o segredo." >&2
     echo "" >&2
-    echo "O que fazer:" >&2
-    echo "  1) Tire o valor do arquivo e deixe so a variavel de ambiente do usuario:" >&2
+    echo "Para resolver:" >&2
+    echo "  1) Tire o valor do arquivo e deixe so a variavel de ambiente:" >&2
     echo "       segredos.ps1 -Definir NOME_DA_CHAVE" >&2
-    echo "  2) Se esse valor ja foi enviado antes, revogue a chave na origem e gere" >&2
-    echo "     outra: valor publicado conta como queimado." >&2
-    echo "  3) Se for exemplo em documentacao, deixe o texto obviamente ficticio" >&2
+    echo "  2) Se esse valor ja foi enviado antes, troque a chave na origem:" >&2
+    echo "     valor que ja saiu conta como queimado." >&2
+    echo "  3) Se era so exemplo em documentacao, escreva algo obviamente falso" >&2
     echo "     (sua_chave, exemplo, changeme)." >&2
     echo "" >&2
     exit 1

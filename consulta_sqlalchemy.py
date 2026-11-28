@@ -1,20 +1,21 @@
-"""Leva a view de vendas do PostgreSQL para uma tabela do pandas usando SQLAlchemy.
+"""Mostra a view de vendas no pandas, usando SQLAlchemy para conectar.
 
 Uso: python consulta_sqlalchemy.py            # mostra 10 linhas
      python consulta_sqlalchemy.py --limite 50
 
-Por que existe: a partir de 25/11/2026 o professor passou a mostrar, no notebook
-``material_professor/conexao_postgresql/06_consulta_sqlachemy.ipynb``, um jeito
-mais curto de trazer o resultado do banco para o pandas: uma "engine" do
-SQLAlchemy e uma linha de ``pd.read_sql_query``. Este script faz o mesmo contra o
-banco deste projeto, sem precisar abrir notebook.
+Por que este arquivo existe: em 25/11/2026 o professor publicou o notebook
+``material_professor/conexao_postgresql/06_consulta_sqlachemy.ipynb``, que faz
+exatamente isso dentro do Jupyter. Notebook é bom para rascunho, mas não roda no
+terminal nem entra numa rotina — então escrevi a versão de linha de comando,
+com os dados de conexão vindo do ``config.py`` deste projeto em vez de fixos no
+código.
 
-Analogia: com o psycopg2 você vai ao balcão e recebe item por item, montando a
-tabela na mão. Com o SQLAlchemy existe um atendente que já sabe onde fica cada
-gaveta; o pandas recebe a bandeja pronta, com nome de coluna e tipo.
+Outra saída que eu considerei: continuar com psycopg2, como o resto do projeto,
+e montar a tabela na mão. Não escolhi porque o ponto do notebook é justamente
+mostrar o caminho curto — conectar e pedir o resultado já em tabela.
 
-Pré-requisito: a view ``vw_relatorio_vendas`` precisa existir — quem a cria é
-``resolver_exercicios.py -q 7`` (ou a resposta 7 em ``sql/exercicio_sql_respostas.sql``).
+Antes de rodar: a view ``vw_relatorio_vendas`` precisa existir. Quem cria é
+``python resolver_exercicios.py -q 7``.
 """
 
 import argparse
@@ -25,19 +26,21 @@ from sqlalchemy.exc import SQLAlchemyError
 
 import config
 
-# Nome da view em vez de uma consulta solta: se a regra do relatório mudar,
-# muda num lugar só (a view) e este script continua igual.
+# Guardei o nome da view numa constante para não repetir texto solto no meio do
+# código: se um dia o relatório mudar de nome, muda aqui e acabou.
 VIEW = "vw_relatorio_vendas"
 
 LIMITE_PADRAO = 10
 
 
 def montar_url() -> URL:
-    """Monta o endereço de conexão no formato que o SQLAlchemy entende.
+    """Monta o endereço do banco no formato que o SQLAlchemy entende.
 
-    Por que não colar tudo numa string: ``URL.create`` cuida de escapar senha
-    com caractere especial (``@``, ``/``, ``:``) — numa string montada à mão,
-    esses caracteres quebram o endereço e o erro aparece longe da causa.
+    Problema: quando a senha tem @, / ou :, o endereço montado à mão quebra, e o
+    erro aparece longe da causa.
+    Resolvi: usar ``URL.create``, que escapa cada pedaço por mim.
+    Outra saída: montar o texto na mão — funcionou aqui, porque a minha senha não
+    tem esses caracteres, mas quebraria na primeira senha com @.
     """
     return URL.create(
         drivername="postgresql+psycopg2",
@@ -50,11 +53,11 @@ def montar_url() -> URL:
 
 
 def ler_view(limite: int) -> pd.DataFrame:
-    """Devolve as ``limite`` vendas mais recentes da view, já como DataFrame.
+    """Devolve as ``limite`` vendas mais recentes da view, já como tabela do pandas.
 
-    A engine é a "central de conexões" do SQLAlchemy: ela reaproveita conexões e
-    traduz o SQL para o driver. ``engine.dispose()`` fecha tudo no fim — sem
-    isso, cada execução deixaria uma conexão pendurada no servidor.
+    A engine é a central de conexões do SQLAlchemy: abre, reaproveita e fecha
+    conexão sozinha. O ``engine.dispose()`` no fim evita deixar conexão pendurada
+    no servidor — várias execuções sem isso acabam travando o banco.
     """
     engine = create_engine(
         montar_url(),
@@ -62,8 +65,9 @@ def ler_view(limite: int) -> pd.DataFrame:
     )
     try:
         with engine.connect() as conexao:
-            # `limite` já é int (vem do argparse): interpolar aqui não abre
-            # espaço para injeção de SQL, porque não é texto de usuário.
+            # O `limite` já chega como número (int) do argparse, então colar ele
+            # direto no SQL é seguro: não é texto livre digitado por alguém.
+            # Se um dia virar texto, tem que passar como parâmetro (params=).
             return pd.read_sql_query(
                 f"SELECT * FROM {VIEW} "
                 f"ORDER BY data_venda DESC, id_venda DESC LIMIT {limite}",
@@ -91,8 +95,10 @@ def main() -> None:
     try:
         tabela = ler_view(argumentos.limite)
     except SQLAlchemyError as erro:
-        # Reaproveita a tradução de erro do config.py: a mensagem sai em
-        # português dizendo o que aconteceu e o que fazer, sem stack trace.
+        # Em vez de mostrar o erro cru do driver, uso a tradução que já existe no
+        # config.py: ela diz em português o que aconteceu e o que fazer agora.
+        # Outra saída seria escrever um aviso novo aqui — mas aí eu ficaria com
+        # duas versões do mesmo texto para manter.
         raise SystemExit(config.explicar_falha(erro, config.BANCO))
 
     if tabela.empty:
