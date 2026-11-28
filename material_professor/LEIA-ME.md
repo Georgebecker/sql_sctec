@@ -2,7 +2,7 @@
 
 Cópia fiel das pastas do curso que ficam em
 [`clebsonsouza-ctrl/analise_dados_python_t7`](https://github.com/clebsonsouza-ctrl/analise_dados_python_t7),
-na versão do commit **`632d1f7`** (26/11/2026).
+na versão do commit **`509afdc`** (28/11/2026).
 
 A pasta `SQL/` do repositório do professor fica em [`../sql/`](../sql), porque é a base
 deste projeto. Aqui estão os outros módulos do curso.
@@ -25,7 +25,7 @@ pelo Explorer e não abre este LEIA-ME.
 | Atualizado em | Pasta | Commit | Conteúdo |
 |---|---|---|---|
 | **2026-11-26** | [`../sql/`](../sql) | `632d1f7` | Aulas de SQL, exercício e a **resolução do professor** (`exercicio_sql_resolvido.sql`) |
-| **2026-11-25** | [`pipeline_de_dados_avançado/`](pipeline_de_dados_avançado) | `62f23db` | **Módulo novo:** ETL RAW → SILVER de viagens a serviço — `0_criar_banco.sql`, `1_extrair.py`, `2_transformar.py`, `banco.py`, `config.py`, `Requirements.txt` e diagrama |
+| **2026-11-28** | [`pipeline_de_dados_avançado/`](pipeline_de_dados_avançado) | `509afdc` | Módulo de ETL RAW → SILVER, agora **completo**: além de `0_criar_banco.sql`, `1_extrair.py`, `2_transformar.py`, `banco.py`, `config.py`, `Requirements.txt` e diagrama, chegou o `3_analise.ipynb` (consultas e gráficos sobre a camada SILVER) |
 | **2026-11-25** | [`conexao_postgresql/`](conexao_postgresql) | `9f104a7` | Scripts `01`…`05`, `config.py`, `aula_02.ipynb` e o **novo** `06_consulta_sqlachemy.ipynb` — a mesma aula de PostgreSQL deste projeto |
 | 2026-11-02 | [`introcucao_classes/`](introcucao_classes) | `2035e65` | Notebook de introdução a classes (o nome com "introcucao" é do original) |
 | 2026-10-29 | [`pipeline_de_dados_simples/`](pipeline_de_dados_simples) | `fdc8912` | `extract.py`, `transform.py`, `load.py`, `pipeline.py` e notebook com PIB |
@@ -38,7 +38,7 @@ pelo Explorer e não abre este LEIA-ME.
 | 2026-10-09 | [`funcoes_e_modularizacao/`](funcoes_e_modularizacao) | `7fad9da` | Notebook e módulos `.py` de funções (`calculos`, `conversor`, `tratamento`) |
 | 2026-10-07 | [`exercicio_01/`](exercicio_01) | `02ef642` | Enunciado e resposta do exercício 1 em notebook |
 
-**Tamanho:** 62 arquivos de material, cerca de 17,1 MB (as planilhas do TSE respondem
+**Tamanho:** 63 arquivos de material, cerca de 17,3 MB (as planilhas do TSE respondem
 pela maior parte), mais os 12 marcadores `ATUALIZADO_EM.txt`.
 
 ## O que a conferência de 27/11/2026 encontrou
@@ -61,11 +61,11 @@ copiadas para cá:
    | `banco.py` | `conectar()`, `executar()` e `inserir_em_lote()` com mensagem de erro explicativa |
    | `config.py` | Lê o `.env` sozinho (sem `python-dotenv`), guarda `POSTGRES_CONFIG`, `ARQUIVOS`, `TAMANHO_BLOCO` |
    | `Requirements.txt` | `gdown`, `matplotlib`, `pandas`, `psycopg2-binary`, `SQLAlchemy` |
+   | `3_analise.ipynb` | O passo 3, que chegou depois: lê as quatro tabelas SILVER com SQLAlchemy, roda quatro perguntas de negócio (viagens por mês, top 10 órgãos por gasto, composição financeira, UFs de destino) e desenha os gráficos com matplotlib |
 
-   **A pasta está sem o passo 3:** ele chegou a subir um `3_analise.ipynb` e depois
-   apagou (commit `cdcbfd9`). Então o módulo dele termina na camada SILVER e não existe
-   arquivo de análise para eu copiar — deixei registrado como limitação, não é
-   esquecimento meu. Se ele publicar de novo, é só copiar e atualizar a data.
+   **Sobre o passo 3:** na primeira cópia ele não existia — o professor tinha subido e
+   depois apagado o arquivo. Em 28/11/2026 ele publicou de novo (commit `509afdc`), e eu
+   copiei o mesmo dia. Agora o módulo dele vai do CSV baixado até o gráfico.
 
 ## O que mudei na cópia (e por quê)
 

@@ -170,7 +170,7 @@ do curso **Análise de Dados com Python — Turma 7**.
   exercício, o volume gerado, as capturas e a documentação.
 - **Outros módulos do curso:** as 12 pastas (`conexao_postgresql`, `modulo_pandas`,
   `pipeline_de_dados_avançado`, `web_scraping` e companhia) estão em
-  [`material_professor/`](material_professor) — 62 arquivos, uns 17,1 MB, copiados sem
+  [`material_professor/`](material_professor) — 63 arquivos, uns 17,3 MB, copiados sem
   alteração. Cada pasta tem um `ATUALIZADO_EM.txt` dizendo quando ele mexeu nela pela
   última vez; a tabela com todas as datas está em
   [`material_professor/LEIA-ME.md`](material_professor/LEIA-ME.md).

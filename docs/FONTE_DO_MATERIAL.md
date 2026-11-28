@@ -42,13 +42,17 @@ O que eu fiz: clonei o repositório dele de novo e comparei arquivo por arquivo 
 hash. Não confiei em nome nem em tamanho — tentar pelo tamanho me enganaria, porque um
 notebook regravado muda de tamanho sem mudar de conteúdo útil.
 
-O que achei: três novidades, todas já copiadas.
+O que achei: quatro novidades, todas já copiadas.
 
 | Novidade | Onde ficou aqui | Commit da origem |
 |---|---|---|
 | `SQL/exercicio_sql_resolvido.sql` — a resolução **dele** para as 7 questões | [`sql/exercicio_sql_resolvido.sql`](../sql/exercicio_sql_resolvido.sql) | `632d1f7` |
 | `conexao_postgresql/06_consulta_sqlachemy.ipynb` — lê uma view com SQLAlchemy + pandas | [`material_professor/conexao_postgresql/`](../material_professor/conexao_postgresql) | `9f104a7` |
 | `pipeline_de_dados_avançado/` — módulo novo de ETL RAW → SILVER | [`material_professor/pipeline_de_dados_avançado/`](../material_professor/pipeline_de_dados_avançado) | `62f23db` |
+| `pipeline_de_dados_avançado/3_analise.ipynb` — o passo 3 que faltava (consultas e gráficos sobre a camada SILVER) | [`material_professor/pipeline_de_dados_avançado/3_analise.ipynb`](../material_professor/pipeline_de_dados_avançado/3_analise.ipynb) | `509afdc` |
+
+Ele subiu o `3_analise.ipynb`, apagou e publicou de novo em 28/11/2026 — por isso apareceu
+duas vezes na minha conferência.
 
 Outra saída que eu considerei: copiar as pastas inteiras por cima das que já estavam
 aqui. Funcionaria, mas eu perderia a resposta para "o que ele mudou desta vez" e o
@@ -69,17 +73,15 @@ Os hashes dos arquivos novos, para quem quiser repetir a conferência:
 | `material_professor/pipeline_de_dados_avançado/Requirements.txt` | 92 B | `c6b12a8b3b3fe596ff70aaad80546c2d4f094349` |
 | `material_professor/pipeline_de_dados_avançado/relacao_tabelas.png` | 629.494 B | `d3383699ecfcd5c5e7eb9cca5eec26b35575ca70` |
 | `material_professor/pipeline_de_dados_avançado/.gitignore` | 62 B | `97cb8b2d05d7ac0200d6329bf8e65bd5c0d89795` |
+| `material_professor/pipeline_de_dados_avançado/3_analise.ipynb` | 242.460 B | `83db8a728971ad5018c7cbd12011e4ebc8e695d6` |
 
-Dois arquivos da origem ficaram de fora, e foi de propósito:
+Um arquivo da origem ficou de fora, e foi de propósito:
 
 - `pipeline_de_dados_avançado/.env` — tinha a senha do banco dele. No lugar coloquei
   `.env.example`, com os mesmos nomes de variável e nenhum valor. Como resolvi: copiei o
   arquivo modelo e apaguei os valores. Outra saída seria copiar o `.env` e trocar a
   senha dentro; não quis, porque o histórico do git guarda tudo que já entrou, e senha
   no histórico fica lá para sempre.
-- `pipeline_de_dados_avançado/3_analise.ipynb` — ele subiu e depois **apagou** esse
-  arquivo (commit `cdcbfd9`). Então não existe o passo de análise para eu copiar: o
-  módulo dele termina na camada SILVER.
 
 O resto não mudou: os 50 arquivos copiados em 25/11 continuam com hash idêntico ao da
 origem.
@@ -88,19 +90,19 @@ Antes disso, em 24/11/2026 (commits `fc9b696` e `d4d60e1`), ele tinha adicionado
 `03_criar_tabela.py`, `04_inserir_dados.py`, `05_selecionar_dados.py` e `aula_02.ipynb`
 em `conexao_postgresql/` — esses já vieram na cópia daquela data.
 
-### Material em `material_professor/` (versão `632d1f7`)
+### Material em `material_professor/` (versão `509afdc`)
 
 Estão lá as 12 pastas do curso: `api_TSE/`, `conexao_postgresql/`, `exercicio_01/`,
 `exercicio_02/`, `funcoes_e_modularizacao/`, `introcucao_classes/`,
 `logica_programacao_modulos_iniciais_python/`, `modulo_numpy/`, `modulo_pandas/`,
 `pipeline_de_dados_avançado/`, `pipeline_de_dados_simples/` e `web_scraping/`.
 
-Conta fechada: 62 arquivos de material (uns 17,1 MB — as planilhas do TSE pesam mais) e
-12 marcadores `ATUALIZADO_EM.txt`, um por pasta. Desses 62, 60 são cópia exata conferida
+Conta fechada: 63 arquivos de material (uns 17,3 MB — as planilhas do TSE pesam mais) e
+12 marcadores `ATUALIZADO_EM.txt`, um por pasta. Desses 63, 61 são cópia exata conferida
 por hash; as exceções são o `config.py` do `conexao_postgresql` (a senha saiu do arquivo)
 e o `.env`, que virou `.env.example`. O porquê de cada uma está em
 [`material_professor/LEIA-ME.md`](../material_professor/LEIA-ME.md), junto com a tabela
-de datas — a pasta mais recente é a `SQL/` (26/11/2026).
+de datas — a pasta mais recente é a `pipeline_de_dados_avançado/` (28/11/2026).
 
 ## Licença e uso
 
