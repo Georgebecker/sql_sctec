@@ -134,6 +134,27 @@ Nenhum valor de chave — DeepSeek, OpenAI, Google, Hugging Face, token, senha, 
 **R37. Um problema resolvido, um commit.**
 Verificação primeiro, commit depois: com o teste verde e o número conferido, registre o que foi feito em **commits separados** — um por problema resolvido, um por módulo concluído. Commit único e gigante esconde o erro dentro do sucesso e apaga a evolução do trabalho; a sequência de commits pequenos mostra a ordem das decisões, permite reverter só o que quebrou e serve de histórico para quem retomar meses depois. A mensagem diz **o que** mudou e **por quê** (a hipótese), em português. Nada de commitar o que ainda não foi verificado, e nada de coautoria de IA no trailer.
 
+**R38. Escreva do jeito que eu falo: problema, tentativa, solução, outra saída.**
+Todo comentário, explicação, anotação, mensagem de commit, LEIA-ME, docstring e aviso de erro deste projeto é escrito em português simples — do jeito que eu explicaria para um colega, não como manual. A ordem da explicação é sempre a mesma:
+
+- **Problema:** o que apareceu de errado ou o que faltava.
+- **O que tentei:** as tentativas, inclusive as que não deram certo.
+- **Como resolvi:** o que de fato funcionou, e por quê.
+- **Outra saída:** que outro caminho existia e por que não escolhi.
+
+Exemplo real:
+> Problema: o commit não passava e eu não entendia o motivo.
+> Tentei: rodar de novo — dava o mesmo aviso.
+> Resolvi: o gancho lia o caminho com aspas por causa do "ç" de "avançado" e comparava errado; tirei as aspas na comparação.
+> Outra saída: renomear a pasta para "avancado" — não quis, porque perderia o nome que o professor deu.
+
+Regras de convivência:
+- Palavra difícil só quando não tem equivalente ("JOIN", "commit", "view" ficam).
+- Não invente tentativa que não houve: se acertou de primeira, diga que acertou de primeira.
+- Não invente "outra saída" só para preencher as quatro partes; se não havia, escreva "não vi outro caminho até agora".
+- Texto curto é bom; texto que ninguém entende não serve.
+- Isto não vale para o texto da licença nem para citação literal de terceiro.
+
 ---
 
 ## Qualidade de dados — o checklist antes de usar qualquer base
