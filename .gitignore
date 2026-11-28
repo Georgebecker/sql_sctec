@@ -7,6 +7,7 @@
 venv/
 
 # ---- Dados (nunca versionar dados) ----
+data/
 *.parquet
 *.jsonl
 *.sqlite

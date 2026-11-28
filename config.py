@@ -36,6 +36,11 @@ USUARIO = os.getenv("DB_USUARIO") or "postgres"
 SENHA = os.getenv("DB_SENHA") or ""
 BANCO = os.getenv("DB_NOME") or "sctec_estudos"
 
+# Banco do pipeline avançado (aulas de ETL). Usuário e senha são os mesmos do
+# BANCO acima; muda só o nome, porque as tabelas raw_*/silver_* não têm nada a
+# ver com clientes/vendas e ficam separadas, como o professor organizou.
+BANCO_PIPELINE = os.getenv("DB_NOME_PIPELINE") or "sctec_pipeline"
+
 
 def conectar(banco=None) -> "psycopg2.extensions.connection":
     """Abre e devolve uma conexão com o PostgreSQL.

@@ -10,3 +10,9 @@ python-dotenv==1.2.2
 # Levar o resultado da view direto para um DataFrame (consulta_sqlalchemy.py)
 pandas==3.0.3
 SQLAlchemy==2.1.4
+
+# Pipeline avançado (pipeline_extrair.py e pipeline_analisar.py)
+# gdown: baixar o zip de dados do Google Drive
+# matplotlib: desenhar e salvar os gráficos em saidas/pipeline/
+gdown==6.5.2
+matplotlib==3.11.2
