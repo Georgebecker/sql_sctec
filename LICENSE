@@ -1,21 +1,116 @@
-MIT License
-
+LICENÇA DE USO RESTRITO — CURSO SCTEC
+RESTRICTED USE LICENSE — SCTEC COURSE
 Copyright (c) 2026 George Herman Becker
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================
+PARTE 1 — PORTUGUÊS (BRASIL): TEXTO OFICIAL
+Em caso de divergência entre as versões, prevalece este texto.
+================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Este repositório e todo o conteúdo autoral dele (código Python, consultas SQL,
+scripts, documentação, capturas de tela e diagramas produzidos pelo autor) são
+disponibilizados EXCLUSIVAMENTE aos alunos matriculados no curso SCTEC —
+Análise de Dados com Python, Turma 7 — para fins pessoais de estudo.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+É PERMITIDO ao aluno do curso:
+  1. ler, executar e estudar o conteúdo na própria máquina;
+  2. adaptar trechos para os próprios exercícios, mantendo o crédito ao autor
+     e este aviso de licença.
+
+É PROIBIDO, sem autorização expressa e por escrito do autor:
+  1. usar o conteúdo, total ou parcial, para qualquer fim comercial;
+  2. redistribuir, publicar, vender, sublicenciar ou disponibilizar o conteúdo a
+     quem não seja aluno do curso — repositório público, gist, apostila, curso,
+     vídeo, material pago ou gratuito, conjunto de dados para treino de modelos
+     ou qualquer outra forma de redistribuição;
+  3. remover ou alterar este aviso de licença e os créditos;
+  4. apresentar o trabalho, no todo ou em parte, como de outra autoria.
+
+ORIGEM DOS DADOS E FINALIDADE EDUCACIONAL
+
+Os dados, enunciados e demais arquivos de origem não autoral vêm do curso
+"Análise de Dados com Python — Turma 7", do professor Clebson Souza:
+
+  - Repositório de origem:
+    https://github.com/clebsonsouza-ctrl/analise_dados_python_t7
+  - Pasta de origem dos arquivos de SQL: SQL/
+  - Perfil do professor: https://github.com/clebsonsouza-ctrl
+
+A finalidade deste repositório é exclusivamente EDUCACIONAL: estudar e praticar
+SQL e análise de dados. Não há fim comercial, não há venda ou revenda de dados,
+não há coleta de dados pessoais de terceiros, e nenhum dado pessoal real é
+usado — o volume do banco é gerado para exercício ou vem do material de aula,
+apenas como exemplo de estudo.
+
+O material do professor Clebson Souza (pasta SQL/ e pasta material_professor/)
+NÃO é coberto por esta licença: ele pertence ao professor, não declara licença
+própria e está neste repositório apenas como material de estudo do curso, com
+crédito e link para a origem. Nada nesta licença concede direito sobre ele, e a
+restrição de acesso aos alunos do curso não altera a titularidade do professor.
+
+O CONTEÚDO É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
+IMPLÍCITA, INCLUINDO GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM FIM
+ESPECÍFICO E NÃO VIOLAÇÃO. EM NENHUM CASO O AUTOR SERÁ RESPONSÁVEL POR QUALQUER
+RECLAMAÇÃO, DANO OU OUTRA RESPONSABILIDADE DECORRENTE DO USO DESTE CONTEÚDO.
+
+Para pedir autorização de uso fora do curso ou reportar uso indevido:
+George Herman Becker — https://www.linkedin.com/in/georgehbecker/
+
+================================================================
+PARTE 2 — ENGLISH: TRANSLATION FOR REFERENCE ONLY
+In case of conflict, the Portuguese (Brazil) text prevails.
+================================================================
+
+RESTRICTED USE LICENSE — SCTEC COURSE
+Copyright (c) 2026 George Herman Becker
+
+This repository and all of its authorial content (Python code, SQL queries,
+scripts, documentation, screenshots and diagrams produced by the author) is made
+available EXCLUSIVELY to students enrolled in the SCTEC course — Data Analysis
+with Python, Class 7 — for personal study purposes.
+
+A student of the course is ALLOWED to:
+  1. read, run and study the content on their own machine;
+  2. adapt excerpts for their own exercises, keeping credit to the author and
+     this license notice.
+
+It is PROHIBITED, without the author's express written permission:
+  1. to use the content, in whole or in part, for any commercial purpose;
+  2. to redistribute, publish, sell, sublicense or make the content available to
+     anyone who is not a student of the course — public repository, gist,
+     handout, course, video, paid or free material, dataset for model training
+     or any other form of redistribution;
+  3. to remove or change this license notice and the credits;
+  4. to present the work, in whole or in part, as someone else's.
+
+DATA ORIGIN AND EDUCATIONAL PURPOSE
+
+The data, exercise statements and any other non-authorial source files come from
+the course "Data Analysis with Python — Class 7" (Análise de Dados com Python —
+Turma 7), by professor Clebson Souza:
+
+  - Source repository:
+    https://github.com/clebsonsouza-ctrl/analise_dados_python_t7
+  - Source folder for the SQL files: SQL/
+  - Professor's profile: https://github.com/clebsonsouza-ctrl
+
+The purpose of this repository is exclusively EDUCATIONAL: to study and practise
+SQL and data analysis. There is no commercial purpose, no sale or resale of data,
+no collection of third parties' personal data, and no real personal data is
+used — the database volume is generated for practice or taken from the course
+material, purely as a study example.
+
+The material of professor Clebson Souza (folder SQL/ and folder
+material_professor/) is NOT covered by this license: it belongs to the professor,
+does not declare a license of its own, and is in this repository only as study
+material for the course, with credit and a link to the origin. Nothing in this
+license grants any right over it, and restricting access to the course students
+does not change the professor's ownership.
+
+THE CONTENT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+CLAIM, DAMAGE OR OTHER LIABILITY ARISING FROM THE USE OF THIS CONTENT.
+
+To request permission for use outside the course or to report misuse:
+George Herman Becker — https://www.linkedin.com/in/georgehbecker/

@@ -6,7 +6,7 @@ minha máquina.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-uso%20restrito%20a%20alunos%20SCTEC-orange)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 
 ## Classificação
@@ -17,6 +17,7 @@ minha máquina.
 | **Maturidade** | MVP local — os scripts rodam de ponta a ponta; sem CI e sem suíte de testes automatizada. |
 | **O que está sendo treinado** | DDL/DML, `JOIN`, `NULL`, agregação, CTE, `VIEW` e mensagem de erro que ensina em vez de assustar. |
 | **Quem usaria** | Iniciante em SQL/Python que quer um banco real para treinar; quem procura um exemplo de carga local com diagnóstico. |
+| **Licença** | Uso restrito aos alunos do curso SCTEC — **não é open source**; ver [LICENSE](LICENSE). |
 
 ## Metodologia Loop
 
@@ -29,7 +30,7 @@ banco. O contrato (`program.md`) e a configuração de máquina (`config_loop.js
 ## O que tem aqui
 
 ```text
-sql/                    aulas, exercício e respostas (exercicio_sql_respostas.sql)
+sql/                    aulas, exercício, respostas minhas e a resolução do professor
 meu-loop-agente/        contrato e verificador do Loop Engineering
 docs/                   TELAS.md, ACHADOS.md e FONTE_DO_MATERIAL.md
 material_professor/     módulos do curso copiados do repositório do professor
@@ -41,6 +42,7 @@ criar_tabela.py         clientes, produtos, vendas e status_vendas
 inserir_dados.py        base da aula + volume gerado
 verificar_dados.py      contagens e consultas de exemplo
 resolver_exercicios.py  executa as 7 respostas e mostra o resultado
+consulta_sqlalchemy.py  leva a view para um DataFrame (SQLAlchemy + pandas)
 ```
 
 ## Como rodar
@@ -57,6 +59,8 @@ python verificar_dados.py   # contagens e consultas de exemplo
 python resolver_exercicios.py            # as 7 questões
 python resolver_exercicios.py -q 5       # só a questão 5
 python resolver_exercicios.py -q 7 --mostrar-sql
+python consulta_sqlalchemy.py             # view no pandas (10 linhas)
+python consulta_sqlalchemy.py --limite 50 # ...ou mais linhas
 ```
 
 A senha fica em `DB_SENHA`, no meu `.env` (nunca versionado). Se o serviço estiver
@@ -95,6 +99,11 @@ As outras cinco capturas, com legenda, estão em [`docs/TELAS.md`](docs/TELAS.md
 As sete questões de [`sql/exercicio_sql.sql`](sql/exercicio_sql.sql) estão respondidas em
 [`sql/exercicio_sql_respostas.sql`](sql/exercicio_sql_respostas.sql) e podem ser executadas
 uma a uma com `resolver_exercicios.py`.
+
+O professor publicou a resolução dele em
+[`sql/exercicio_sql_resolvido.sql`](sql/exercicio_sql_resolvido.sql) (26/11/2026). Comparei
+com a minha, questão por questão, e anotei onde o caminho dele é melhor — está em
+[`sql/LEIA-ME.md`](sql/LEIA-ME.md).
 
 1. **Dados ausentes** — `IS NULL` + `email = ''`, ordenado por cliente.
 2. **Texto** — `TRIM` + `UPPER` geram `produto_tratado` sem alterar a tabela.
@@ -140,6 +149,11 @@ capturas de terminal e registro honesto de limitações — não um tutorial cop
 - A senha do banco fica só no `.env` (fora do git); não há autenticação de aplicação.
 - Não existe suíte automatizada: a verificação é feita pelos scripts e comparada com a
   saída documentada em [`docs/TELAS.md`](docs/TELAS.md).
+- `consulta_sqlalchemy.py` eu testei até onde dava com o banco parado: sintaxe, ajuda,
+  argumento inválido e o aviso de conexão recusada. Para provar que o caminho
+  pandas + SQLAlchemy funciona, montei um SQLite temporário e rodei a mesma chamada. O
+  que **não** foi testado é rodar contra este banco: o serviço PostgreSQL estava parado e
+  eu não tinha permissão de administrador para iniciar.
 
 ## Créditos e fonte do material
 
@@ -148,18 +162,32 @@ O material de aula vem do professor **Clebson Souza**, no repositório
 pasta [`SQL/`](https://github.com/clebsonsouza-ctrl/analise_dados_python_t7/tree/main/SQL),
 do curso **Análise de Dados com Python — Turma 7**.
 
-- **Copiados sem alteração:** `comandos_essenciais.sql`, `comandos_avançados.sql`,
-  `criar_atualizar_alterar_deletar.sql`, `exercicio_sql.sql` e `relacao_tabelas.png`
-  (hashes conferidos contra a origem em [docs/FONTE_DO_MATERIAL.md](docs/FONTE_DO_MATERIAL.md)).
+- **Copiados sem alteração:** `comandos_essenciais.sql`, `comandos_avancados.sql`,
+  `criar_atualizar_alterar_deletar.sql`, `exercicio_sql.sql`, `exercicio_sql_resolvido.sql`
+  (a resolução **dele**) e `relacao_tabelas.png`. Conferi pelo hash, arquivo por arquivo —
+  como fiz e o que deu está em [docs/FONTE_DO_MATERIAL.md](docs/FONTE_DO_MATERIAL.md).
 - **Escritos por mim, a partir dessa base:** os scripts Python, as respostas do
   exercício, o volume gerado, as capturas e a documentação.
-- **Outros módulos do curso:** as 11 pastas (`conexao_postgresql`, `modulo_pandas`,
-  `web_scraping` e companhia) estão em
-  [`material_professor/`](material_professor), copiadas sem alteração — 51 arquivos,
-  ~16,5 MB. O guia está em [`material_professor/LEIA-ME.md`](material_professor/LEIA-ME.md).
+- **Outros módulos do curso:** as 12 pastas (`conexao_postgresql`, `modulo_pandas`,
+  `pipeline_de_dados_avançado`, `web_scraping` e companhia) estão em
+  [`material_professor/`](material_professor) — 62 arquivos, uns 17,1 MB, copiados sem
+  alteração. Cada pasta tem um `ATUALIZADO_EM.txt` dizendo quando ele mexeu nela pela
+  última vez; a tabela com todas as datas está em
+  [`material_professor/LEIA-ME.md`](material_professor/LEIA-ME.md).
 
-O repositório do professor não declara licença; por isso o material dele aparece aqui
-com crédito e link para a origem, sem alteração de conteúdo.
+O repositório do professor não declara licença, então o material dele aparece aqui só com
+crédito e link para a origem. Mexi em uma coisa só: tirei a senha que vinha escrita no
+`config.py` e não copiei o `.env` dele. O motivo está em
+[material_professor/LEIA-ME.md](material_professor/LEIA-ME.md).
+
+## Licença
+
+Só aluno do curso SCTEC (Análise de Dados com Python — Turma 7) pode usar, e para estudo
+pessoal. Não é open source: ninguém pode vender nem repassar para quem não é do curso. O
+texto completo, em português e inglês, está em [LICENSE](LICENSE).
+
+O material do professor Clebson Souza **não** entra nessa licença — continua sendo dele e
+está aqui só como apoio de estudo.
 
 ## Origem
 
