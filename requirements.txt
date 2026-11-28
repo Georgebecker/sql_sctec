@@ -6,3 +6,7 @@
 # Driver do PostgreSQL e leitura do .env (scripts de estudo do banco)
 psycopg2-binary==2.9.13
 python-dotenv==1.2.2
+
+# Levar o resultado da view direto para um DataFrame (consulta_sqlalchemy.py)
+pandas==3.0.3
+SQLAlchemy==2.1.4
